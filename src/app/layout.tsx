@@ -1,34 +1,34 @@
 import type { Metadata } from "next";
 import type { JSX } from "react";
 import "../styles/globals.css";
-import '../styles/notfound.css';
+import "../styles/notfound.css";
 import { ThemeProvider } from "@/providers/theme-provider";
-
+import ChatWidget from "@/components/ChatWidget";
 
 export const metadata: Metadata = {
-    title: "Velora Hotels & Suites",
-    description: "Welcome to Velora, where luxury meets comfort. Explore our exquisite rooms, indulge in world-class amenities, and experience unparalleled hospitality. Your perfect stay awaits.",
+  title: "Velora Hotels & Suites",
+  description:
+    "Welcome to Velora, where luxury meets comfort. Explore our exquisite rooms, indulge in world-class amenities, and experience unparalleled hospitality. Your perfect stay awaits.",
 };
 
 export default function RootLayout({
-    children,
+  children,
 }: {
-    children: React.ReactNode;
+  children: React.ReactNode;
 }): JSX.Element {
-    return (
-        <html lang="en" suppressHydrationWarning className="h-full antialiased">
-            <body >
-                <ThemeProvider
-                    attribute="class"
-                    defaultTheme="system"
-                    enableSystem
-                    disableTransitionOnChange
-                >
-
-
-                    {children}
-                </ThemeProvider>
-            </body>
-        </html>
-    );
+  return (
+    <html lang="en" suppressHydrationWarning className="h-full antialiased">
+      <body>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
+        >
+          {children}
+        </ThemeProvider>
+        <ChatWidget />
+      </body>
+    </html>
+  );
 }
